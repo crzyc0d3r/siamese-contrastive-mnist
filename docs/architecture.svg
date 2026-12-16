@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="594" height="609" viewBox="0 0 594 609" role="img" aria-labelledby="title description">
+  <title id="title">Siamese networks for handwritten digit pairs workflow from digit images to evaluate: distance threshold,</title>
+  <desc id="description">digit images MNIST or sklearn 8x8 → pair sampler coin flip: same or different. pair sampler coin flip: same or different → shared embedding net (img_a). pair sampler coin flip: same or different → shared embedding net (img_b). shared embedding net → contrastive loss y=0 pull, y=1 push to margin (z_a). shared embedding net → contrastive loss y=0 pull, y=1 push to margin (z_b). pair sampler coin flip: same or different → contrastive loss y=0 pull, y=1 push to margin (y). contrastive loss y=0 pull, y=1 push to margin → shared embedding net (gradients). shared embedding net → evaluate: distance threshold, pair accuracy, 1-NN, scatter.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+  </defs>
+  <rect x="1" y="1" width="592" height="607" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M170.5,76.29 C170.5,86.53 170.5,97.81 170.5,108.69" class="edge-bg"/><path d="M170.5,76.29 C170.5,86.53 170.5,97.81 170.5,108.69" class="edge"/><polygon class="arrow" points="174.1,108.39 170.5,118.69 166.89,108.39"/></g>
+    <g class="gray"><path d="M161.14,199.41 C158.4,218.82 158.59,242.14 169.5,260.01 172.44,264.82 175.94,269.24 179.85,273.29" class="edge-bg"/><path d="M161.14,199.41 C158.4,218.82 158.59,242.14 169.5,260.01 172.44,264.82 175.94,269.24 179.85,273.29" class="edge"/><polygon class="arrow" points="182.11,270.48 187.41,280.02 177.32,275.86"/></g>
+    <g class="gray"><path d="M226.88,199.39 C234.55,206.24 241.74,213.83 247.5,222.01 257.37,236.02 264.26,253.39 268.99,269.37" class="edge-bg"/><path d="M226.88,199.39 C234.55,206.24 241.74,213.83 247.5,222.01 257.37,236.02 264.26,253.39 268.99,269.37" class="edge"/><polygon class="arrow" points="272.42,268.25 271.59,279.13 265.45,270.11"/></g>
+    <g class="gray"><path d="M143.44,351.27 C134.64,357.59 126.8,365.09 120.5,374 108.75,390.63 107.16,411.94 109.72,432.03" class="edge-bg"/><path d="M143.44,351.27 C134.64,357.59 126.8,365.09 120.5,374 108.75,390.63 107.16,411.94 109.72,432.03" class="edge"/><polygon class="arrow" points="113.27,431.38 111.49,442.14 106.16,432.62"/></g>
+    <g class="gray"><path d="M230.77,351.36 C222.22,358.35 213.75,366.04 206.5,374 190.12,392.01 175.02,413.91 162.61,434.1" class="edge-bg"/><path d="M230.77,351.36 C222.22,358.35 213.75,366.04 206.5,374 190.12,392.01 175.02,413.91 162.61,434.1" class="edge"/><polygon class="arrow" points="165.84,435.72 157.46,442.7 159.66,432.01"/></g>
+    <g class="gray"><path d="M137.05,199.29 C119.16,221.8 98.91,252.05 89.5,283.01 74.47,332.48 87.28,390.25 102.28,432.98" class="edge-bg"/><path d="M137.05,199.29 C119.16,221.8 98.91,252.05 89.5,283.01 74.47,332.48 87.28,390.25 102.28,432.98" class="edge"/><polygon class="arrow" points="105.65,431.69 105.83,442.6 98.88,434.18"/></g>
+    <g class="gray"><path d="M231.73,446.24 C244.37,436.46 255.86,425.09 264.5,412 273.48,398.41 277.61,381.31 279.31,365.44" class="edge-bg"/><path d="M231.73,446.24 C244.37,436.46 255.86,425.09 264.5,412 273.48,398.41 277.61,381.31 279.31,365.44" class="edge"/><polygon class="arrow" points="275.7,365.31 279.98,355.27 282.9,365.78"/></g>
+    <g class="gray"><path d="M375.44,351.42 C384.6,357.74 392.91,365.2 399.5,374 409.54,387.42 415.1,404.06 417.99,420.66" class="edge-bg"/><path d="M375.44,351.42 C384.6,357.74 392.91,365.2 399.5,374 409.54,387.42 415.1,404.06 417.99,420.66" class="edge"/><polygon class="arrow" points="421.53,419.94 419.31,430.63 414.39,420.89"/></g>
+    <g class="ink"><rect class="node" x="39.5" y="0" width="262" height="76" rx="14"/><circle class="well" cx="70.5" cy="38" r="20"/><use xlink:href="#i-db" transform="translate(57.3,24.8) scale(.55)"/><text x="191.5" y="32.5" class="main">digit images</text><text x="191.5" y="55.5" class="sub">MNIST or sklearn 8x8</text></g>
+    <g class="green"><rect class="node" x="18" y="123" width="305" height="76" rx="14"/><circle class="well" cx="49" cy="161" r="20"/><use xlink:href="#i-rank" transform="translate(35.8,147.8) scale(.55)"/><text x="191.5" y="155.5" class="main">pair sampler</text><text x="191.5" y="178.5" class="sub">coin flip: same or different</text></g>
+    <g class="violet"><rect class="node" x="142" y="283" width="273" height="68" rx="14"/><circle class="well" cx="173" cy="317" r="20"/><use xlink:href="#i-graph" transform="translate(159.8,303.8) scale(.55)"/><text x="299.5" y="323" class="main">shared embedding net</text></g>
+    <g class="green"><rect class="node" x="0" y="446.5" width="259" height="99" rx="14"/><circle class="well" cx="31" cy="496" r="20"/><use xlink:href="#i-bars" transform="translate(17.8,482.8) scale(.55)"/><text x="150.5" y="479" class="main">contrastive loss</text><text x="150.5" y="502" class="sub">y=0 pull, y=1 push to</text><text x="150.5" y="525" class="sub">margin</text></g>
+    <g class="ink"><rect class="node" x="293" y="435" width="249" height="122" rx="14"/><circle class="well" cx="324" cy="496" r="20"/><use xlink:href="#i-scale" transform="translate(310.8,482.8) scale(.55)"/><text x="438.5" y="467.5" class="main">evaluate: distance</text><text x="438.5" y="490.5" class="main">threshold,</text><text x="438.5" y="513.5" class="sub">pair accuracy, 1-NN,</text><text x="438.5" y="536.5" class="sub">scatter</text></g>
+    <g class="gray"><rect class="pill" x="173.5" y="226.01" width="68" height="30" rx="10"/><text x="207.5" y="246.61" class="badge">img_a</text></g>
+    <g class="gray"><rect class="pill" x="269.37" y="226.01" width="70" height="30" rx="10"/><text x="304.37" y="246.61" class="badge">img_b</text></g>
+    <g class="gray"><rect class="pill" x="124.5" y="378" width="46" height="30" rx="10"/><text x="147.5" y="398.6" class="badge">z_a</text></g>
+    <g class="gray"><rect class="pill" x="210.5" y="378" width="48" height="30" rx="10"/><text x="234.5" y="398.6" class="badge">z_b</text></g>
+    <g class="gray"><rect class="pill" x="93.5" y="302" width="31" height="30" rx="10"/><text x="109" y="322.6" class="badge">y</text></g>
+    <g class="gray"><rect class="pill" x="281.79" y="378" width="95" height="30" rx="10"/><text x="329.29" y="398.6" class="badge">gradients</text></g>
+  </g>
+</svg>

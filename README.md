@@ -1,12 +1,8 @@
-# siamese-contrastive-mnist
+# Siamese networks for handwritten digit pairs
 
-A Siamese network trained with **contrastive loss** on pairs of handwritten
-digits: two images go through *one shared* embedding network, and the loss
-pulls same-class embeddings together while pushing different-class embeddings
-at least a *margin* apart. The result is an embedding space where distance
-means "how likely are these two images to show the same digit" - the basic
-mechanism behind face verification, signature matching, and (with two
-different encoders) CLIP-style image/text retrieval.
+Train a Siamese network on pairs of handwritten digits. Both images pass through the same embedding network. **Contrastive loss** pulls embeddings of the same digit together and penalizes different digits that fall within a chosen margin. Distance provides a similarity score for verifying a pair.
+
+[Run the project](#run-it) · [Code map](#code-map)
 
 Two implementations of the same idea live side by side:
 
@@ -34,15 +30,17 @@ person enrols). Given a pair of inputs and their embeddings `z_a`, `z_b` with
 Euclidean distance `D`, the contrastive loss of
 [Hadsell, Chopra & LeCun (2006)](https://ieeexplore.ieee.org/document/1640964) is
 
+```math
+L=(1-y)D^2+y\max(m-D,0)^2
 ```
-L = (1 - y) * D^2  +  y * max(margin - D, 0)^2
-```
+
+Here $`m`$ is the margin and $`y`$ is the pair label.
 
 ### The pair-label convention
 
 **`y = 0` means the pair shows the same class; `y = 1` means different.**
 With that convention the first term is active for same-class pairs and pulls
-them together (`D^2`); the second term is active for different-class pairs and
+them together ($`D^2`$); the second term is active for different-class pairs and
 pushes them apart. It is easy to get this backwards - if you swap the labels,
 the network happily learns to *merge* different classes. Both
 `SiameseDataset` (PyTorch) and `PairSampler` (NumPy) flip a coin per anchor:
@@ -105,17 +103,7 @@ embeds both images with shared weights, the *loss* turns the two embeddings
 and `y` into a scalar, and *train* loops over that. *evaluate* reuses the
 model and the pair sampler on the test split.
 
-```mermaid
-flowchart LR
-    D[("digit images<br/>MNIST or sklearn 8x8")] --> P["pair sampler<br/>coin flip: same or different"]
-    P -->|img_a| N[shared embedding net]
-    P -->|img_b| N
-    N -->|z_a| L["contrastive loss<br/>y=0 pull, y=1 push to margin"]
-    N -->|z_b| L
-    P -->|y| L
-    L -->|gradients| N
-    N --> E["evaluate: distance threshold,<br/>pair accuracy, 1-NN, scatter"]
-```
+![Siamese networks for handwritten digit pairs workflow from digit images to evaluate: distance threshold,](docs/architecture.svg)
 
 ## Run it
 
@@ -185,9 +173,9 @@ comfortably beyond the margin of 1.0.
   runs a single forward pass, splits the output, and backpropagates the
   stacked `[dL/dz_a; dL/dz_b]`. The gradients of the two branches add up
   automatically - no need to run the network twice.
-* **Gradient of the loss.** With `diff = z_a - z_b`: same pairs give
-  `dL/dz_a = 2 * diff`; different pairs inside the margin give
-  `dL/dz_a = -2 * (margin - D) * diff / D`, and zero beyond it. The tests
+* **Gradient of the loss.** With $`\Delta=z_a-z_b`$: same pairs give
+  $`\nabla_{z_a}L=2\Delta`$; different pairs with $`D\in(0,m)`$ give
+  $`\nabla_{z_a}L=-2(m-D)\Delta/D`$, and zero beyond it. The tests
   check both this formula and the full backprop against finite differences.
 * **Honest threshold.** The "same or different" distance threshold is tuned
   on *training* pairs and then applied to test pairs, so the reported
